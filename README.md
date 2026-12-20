@@ -1,0 +1,56 @@
+# anti-ai-slop-html · 去 AI 味高审美单文件 HTML 商业精选库
+
+> **告别廉价蓝紫霓虹渐变 + 居中 3 列平均卡片的“AI 模板味”！**  
+> 一组专为 **Vibe Coding（DeepSeek / Claude / 豆包 / Kimi）** 时代打造的高审美、零依赖、开箱即用的**纯单文件 `.html` 商业页面与交互实验室精选集**。  
+> *Curated, zero-dependency, editorial-grade single-file HTML templates & interactive web toys — zero AI slop, double-click to run offline, 375px mobile-ready.*
+
+---
+
+## ✨ 为什么做这个仓库？
+
+用大模型生成单文件 HTML 越来越普及，但 90% 的默认输出都有两个硬伤：
+1. **浓重的廉价 AI 模板味**：紫蓝渐变背景、死链 Unsplash 占位图、毫无层次的居中三列卡片、截屏时显示 `0 年 / 0 个` 的假跳数动画；
+2. **最后 10% 改字换图极度劝退**：想把价格从 `198` 改成 `228` 或换张手机实拍图，发回 AI 重写经常改崩排版，自己翻源码又怕删漏闭合标签。
+
+本仓库坚持 **4 条硬性设计准则**：
+- **零外部依赖**：纯内联 CSS + SVG + 原生 JS，双击 `.html` 毫秒渲染，国内网络绝不裂图白屏；
+- **4 套杂志/商业级审美体系**：暖白杂志纸感（Editorial Ivory）、宣纸极简画廊（Swiss Gallery）、克制商务白金（Clean Executive）、现代磨砂深空（Tactile Dark）；
+- **双端零炸版**：桌面 `1440px` 舒展大气 + 微信手机 `375px` 视口严格零横向溢出；
+- **零代码可视化改字换图**：任选下方 `.html` 下载后，直接拖进免登录浏览器工作台 **[轻页工坊 (iqingye.com/editor)](https://iqingye.com/editor?from=github)**，像改 PPT 一样双击无损改字、本地传图自动压缩转 WebP，改完**永久免费导出纯净单文件 HTML**！
+
+---
+
+## 🎨 精选单文件作品一览（持续每日上新）
+
+| # | 作品与适用场景 | 审美体系 | 体积 | 预览截图 | 源码直达 |
+| :-: | :--- | :--- | :-: | :---: | :---: |
+| **01** | **精品手冲咖啡馆电子豆单**<br>实体咖啡店 / 饮品价目表 | Editorial Ivory<br>暖白杂志纸感 | `10.9 KB` | ![Coffee Menu](previews/01-coffee-menu.png) | [01-editorial-coffee-menu.html](templates/01-editorial-coffee-menu.html) |
+| **02** | **宣纸画廊风交互式简历名片**<br>职场求职 / 独立设计师 / 自由职业 | Swiss Gallery<br>宣纸极简画廊 | `9.5 KB` | ![Swiss Resume](previews/02-swiss-resume.png) | [02-swiss-gallery-resume.html](templates/02-swiss-gallery-resume.html) |
+| **03** | **商务白金甲方提案与三档报价单**<br>B 端销售提案 / 咨询报价 / 外包方案 | Clean Executive<br>克制商务白金 | `7.0 KB` | ![Executive Quote](previews/03-executive-quote.png) | [03-executive-proposal-quote.html](templates/03-executive-proposal-quote.html) |
+| **04** | **私房烘焙每周现烤电子菜单**<br>烘焙店 / 甜品预订 / 社区小店 | Editorial Ivory<br>奶油焦糖杂志 | `8.2 KB` | ![Bakery Menu](previews/04-bakery-menu.png) | [04-artisan-bakery-menu.html](templates/04-artisan-bakery-menu.html) |
+| **05** | **独立工具 / 创作者 30 秒合作速览页**<br>商务合作 / 产品一页纸介绍 | Clean Executive<br>极简指标卡片 | `4.7 KB` | ![Creator Brief](previews/05-creator-brief.png) | [05-creator-collab-brief.html](templates/05-creator-collab-brief.html) |
+| **06** | **MonoLab-01 浏览器单文件模拟合成器**<br>Web Audio API + 实时示波器 + 16 步进音序器 | Tactile Dark<br>现代磨砂深空 | `20.5 KB` | ![Audio Synth](previews/06-audio-synth.png) | [06-web-audio-synth-lab.html](templates/06-web-audio-synth-lab.html) |
+
+---
+
+## ⚡ 30 秒零代码上手（无需懂 HTML / 无需安装环境）
+
+1. **下载任意模板**：点击上方表格中的 `.html` 文件下载到本地（双击浏览器即可直接预览运行）；
+2. **像改 PPT 一样无损改字换图**：打开免登录在线可视化工具 **[轻页工坊 · iqingye.com/editor](https://iqingye.com/editor?from=github)**，直接把 `.html` 拖进画布：
+   - 双击任意标题、价格、按钮文案无损修改（100% 保留原有 CSS 动效与 JS 交互）；
+   - 选中图片一键替换为手机/电脑本地实拍图（自动压缩转 WebP，免找图床）；
+   - 顶部一键切换 `375px` 手机视口预览防错位；
+   - 点击右上角**永久免费导出纯净单文件 HTML**（免注册、免登录）。
+3. **进阶资源**：
+   - 更多 100 套中文行业单页模板：[iqingye.com/templates/index.html](https://iqingye.com/templates/index.html?from=github)
+   - 14 套实测“去 AI 味”网页生成提示词库：[iqingye.com/guide](https://iqingye.com/guide?from=github)
+
+---
+
+## 🤝 欢迎 PR & 许愿新场景
+
+如果你希望看到某个特定行业的高审美单文件 HTML（如美甲价目表、独立摄影作品集、线下沙龙报名页、婚礼电子请柬、物理交互实验台等），欢迎直接提 **Issue** 许愿，或给本仓库点个 **Star ⭐** 持续追踪每日上新！
+
+## 📄 License
+
+[MIT License](LICENSE) — 个人与商业项目均可自由使用与修改。

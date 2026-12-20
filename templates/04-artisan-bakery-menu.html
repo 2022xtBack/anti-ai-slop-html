@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>麦田手作甜品室 · 本周限定菜单与预约</title>
+  <style>
+    :root {
+      --cream: #fdfaf5;
+      --card: #ffffff;
+      --cocoa: #2d201a;
+      --muted: #78665d;
+      --border: #efe5d8;
+      --caramel: #c26d3a;
+      --caramel-soft: #fdf0e6;
+      --berry: #9d3b52;
+      --berry-soft: #fbeef1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream); color: var(--cocoa);
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 34px 20px 60px; }
+    .head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 1.5px solid var(--cocoa); padding-bottom: 16px; margin-bottom: 24px;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .en { font-size: 11px; letter-spacing: 2.5px; color: var(--caramel); font-weight: 800; }
+    h1 { font-family: "Songti SC", "STSong", serif; font-size: 34px; font-weight: 900; margin-top: 4px; letter-spacing: 1.5px; }
+    .pill {
+      background: var(--berry-soft); color: var(--berry); font-size: 12px; font-weight: 800;
+      padding: 6px 14px; border-radius: 999px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #3b261d 0%, #5c3928 100%);
+      color: #fdfaf5; border-radius: 22px; padding: 28px 30px; margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: center;
+    }
+    .b-tag {
+      display: inline-block; border: 1px solid rgba(253,250,245,0.35); border-radius: 999px;
+      padding: 4px 12px; font-size: 11px; letter-spacing: 1.2px; color: #f7d9c4;
+    }
+    .b-title { font-family: "Songti SC", "STSong", serif; font-size: 28px; line-height: 1.3; margin-top: 12px; }
+    .b-desc { font-size: 13px; color: rgba(253,250,245,0.82); margin-top: 8px; }
+    .b-stats {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .b-stats b { font-size: 24px; color: #fbd3b6; display: block; line-height: 1.1; }
+    .b-stats span { font-size: 11px; color: rgba(253,250,245,0.75); }
+
+    .sec { font-family: "Songti SC", "STSong", serif; font-size: 22px; font-weight: 900; margin: 22px 0 14px; display: flex; justify-content: space-between; align-items: center; }
+    .sec small { font-family: sans-serif; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .name { font-size: 17px; font-weight: 800; }
+    .desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .price { font-size: 21px; font-weight: 900; color: var(--caramel); white-space: nowrap; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .t { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--caramel-soft); color: var(--caramel); }
+    .t.berry { background: var(--berry-soft); color: var(--berry); }
+    .foot-row {
+      margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+    }
+
+    .order-bar {
+      margin-top: 26px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .order-btn {
+      background: var(--caramel); color: #fff; border: none; border-radius: 999px;
+      padding: 10px 24px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .copy { text-align: center; margin-top: 24px; font-size: 11px; color: #a8988e; }
+
+    @media (max-width: 680px) {
+      .banner, .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 20px 14px 44px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <div class="en">MAITIAN ARTISAN BAKERY · WEEKLY MENU</div>
+        <h1>麦田手作甜品室 · 本周现烤菜单</h1>
+      </div>
+      <div class="pill">周五 / 周六 14:00 出炉自提</div>
+    </header>
+
+    <section class="banner">
+      <div>
+        <span class="b-tag">ZERO ADDITIVES · 法国铁塔淡奶油</span>
+        <h2 class="b-title">每周只开两炉的小众私房甜品，<br>当天现烤、满 88 元同城闪送</h2>
+        <p class="b-desc">坚持 100% 动物奶油与低糖配方，支持定制 4 寸 / 6 寸生日蛋糕，提前 24 小时截单排炉。</p>
+      </div>
+      <div class="b-stats">
+        <div><b>6 款</b><span>本周限定甜品</span></div>
+        <div><b>100%</b><span>动物奶油现烤</span></div>
+        <div><b>-40%</b><span>减糖清爽配方</span></div>
+        <div><b>4.9★</b><span>老客复购好评</span></div>
+      </div>
+    </section>
+
+    <div class="sec">本周可预约甜品清单<small>价格随应季水果每周更新</small></div>
+
+    <section class="grid">
+      <article class="item">
+        <div>
+          <div class="top">
+            <div>
+              <div class="name">丹东红颜草莓奶油盒子</div>
+              <div class="desc">戚风胚 + 法国铁塔淡奶油 + 现切红颜草莓</div>
+            </div>
+            <div class="price">¥38</div>
+          </div>
+          <div class="tags"><span class="t berry">本周人气 TOP1</span><span class="t">低糖不腻</span></div>
+        </div>
+        <div class="foot-row"><span>280g / 盒</span><span>本周余量 12 盒</span></div>
+      </article>
+
+      <article class="item">
+        <div>
+          <div class="top">
+            <div>
+              <div class="name">宇治抹茶流心巴斯克</div>
+              <div class="desc">小山园若竹抹茶 + 澳洲奶油芝士 + 半熟流心</div>
+            </div>
+            <div class="price">¥46</div>
+          </div>
+          <div class="tags"><span class="t">微苦回甘</span><span class="t">冷藏口感最佳</span></div>
+        </div>
+        <div class="foot-row"><span>4 寸独享装</span><span>本周余量 8 个</span></div>
+      </article>
+
+      <article class="item">
+        <div>
+          <div class="top">
+            <div>
+              <div class="name">海盐焦糖碱水贝果（3枚装）</div>
+              <div class="desc">鲁邦种低温发酵 18 小时，外脆内韧</div>
+            </div>
+            <div class="price">¥36</div>
+          </div>
+          <div class="tags"><span class="t">早餐代餐推荐</span><span class="t">可冷冻复烤</span></div>
+        </div>
+        <div class="foot-row"><span>3 枚组合装</span><span>本周余量 16 组</span></div>
+      </article>
+
+      <article class="item">
+        <div>
+          <div class="top">
+            <div>
+              <div class="name">开心果树莓千层切件</div>
+              <div class="desc">西西里烤开心果酱 + 手工覆盆子果酱</div>
+            </div>
+            <div class="price">¥42</div>
+          </div>
+          <div class="tags"><span class="t berry">主理人私藏</span><span class="t">18 层手工饼皮</span></div>
+        </div>
+        <div class="foot-row"><span>180g / 切件</span><span>本周余量 10 件</span></div>
+      </article>
+    </section>
+
+    <section class="order-bar">
+      <div>
+        <div style="font-size:15px;font-weight:800;">同城 5 公里内满 ¥88 免配送费 · 到店自提立减 ¥5</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">取餐地址：青秀区民族大道阳光里 3 栋 102 工作室</div>
+      </div>
+      <button class="order-btn">预约本周现烤甜品 →</button>
+    </section>
+
+    <footer class="copy">麦田手作甜品室 · 2026 每周电子菜单</footer>
+  </div>
+</body>
+</html>

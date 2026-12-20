@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>品牌年度增长提案与执行报价 · 2026 Q1</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --sub: #475569;
+      --line: #e2e8f0;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --slate: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 34px 22px 60px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1.5px solid var(--ink); margin-bottom: 26px;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .meta { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--sub); text-transform: uppercase; }
+    .badge {
+      background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4;
+      font-size: 12px; font-weight: 800; padding: 5px 13px; border-radius: 999px;
+    }
+
+    .hero {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 32px 32px; margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center;
+    }
+    .eyebrow { font-size: 12px; font-weight: 800; color: var(--teal); letter-spacing: 1.5px; }
+    h1 { font-size: 32px; font-weight: 900; line-height: 1.25; margin-top: 8px; letter-spacing: -0.5px; }
+    .lead { font-size: 14px; color: var(--sub); margin-top: 12px; line-height: 1.7; }
+    .kpi-box {
+      background: var(--slate); color: #f8fafc; border-radius: 18px; padding: 22px 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .kpi b { font-size: 26px; color: #5eead4; display: block; line-height: 1.1; }
+    .kpi span { font-size: 11px; color: #cbd5e1; margin-top: 4px; display: block; }
+
+    .sec-title { font-size: 20px; font-weight: 900; margin: 26px 0 14px; display: flex; justify-content: space-between; align-items: center; }
+    .sec-title span { font-size: 12px; color: var(--sub); font-weight: 600; }
+
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .plan {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 24px 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.featured { border-color: var(--teal); box-shadow: 0 16px 36px rgba(13,148,136,0.12); position: relative; }
+    .rec-tag {
+      position: absolute; top: -12px; right: 18px; background: var(--teal); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 999px;
+    }
+    .p-name { font-size: 17px; font-weight: 800; }
+    .p-sub { font-size: 12px; color: var(--sub); margin-top: 4px; }
+    .p-price { font-size: 32px; font-weight: 900; margin: 16px 0 14px; color: var(--ink); }
+    .p-price small { font-size: 13px; font-weight: 600; color: var(--sub); }
+    .p-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #334155; }
+    .p-list li::before { content: "✓ "; color: var(--teal); font-weight: 900; }
+    .p-btn {
+      margin-top: 18px; width: 100%; border: 1.5px solid var(--ink); background: #fff; color: var(--ink);
+      border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .plan.featured .p-btn { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    .footer { text-align: center; margin-top: 28px; font-size: 11px; color: #94a3b8; }
+
+    @media (max-width: 720px) {
+      .hero, .plans { grid-template-columns: 1fr; }
+      .wrap { padding: 20px 14px 44px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="meta">PROPOSAL #2026-Q1 · 商业增长咨询提案</div>
+      <div class="badge">有效期至 2026-12-31 · 加密专享</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">BRAND GROWTH &amp; CONVERSION SYSTEM</div>
+        <h1>新消费品牌 90 天<br>全域搜索与私域增长方案</h1>
+        <p class="lead">告别无效盲目投流，通过「高转化落地页重构 + 搜索词矩阵占位 + 微信私域承接闭环」，在 90 天内建立可量化、可复利的低成本获客引擎。</p>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi"><b>90 天</b><span>完整交付周期</span></div>
+        <div class="kpi"><b>-45%</b><span>预期获客成本降幅</span></div>
+        <div class="kpi"><b>3.2x</b><span>落地页转化提升</span></div>
+        <div class="kpi"><b>100%</b><span>数据按周透明复盘</span></div>
+      </div>
+    </section>
+
+    <div class="sec-title">三档合作方案与报价<span>均支持按阶段里程碑验收付款</span></div>
+
+    <section class="plans">
+      <article class="plan">
+        <div>
+          <div class="p-name">基础诊断档</div>
+          <div class="p-sub">适合刚启动冷启动的小微团队</div>
+          <div class="p-price">¥18,000 <small>/ 30天</small></div>
+          <ul class="p-list">
+            <li>全链路转化漏斗诊断报告</li>
+            <li>核心落地页交互与文案重构</li>
+            <li>30 个高转化搜索词矩阵规划</li>
+            <li>每周 1 次线上增长复盘会</li>
+          </ul>
+        </div>
+        <button class="p-btn">选择基础诊断档</button>
+      </article>
+
+      <article class="plan featured">
+        <span class="rec-tag">推荐 · 性价比最高</span>
+        <div>
+          <div class="p-name">增长陪跑档</div>
+          <div class="p-sub">适合需要快速跑通 0→1 获客闭环</div>
+          <div class="p-price">¥39,800 <small>/ 90天</small></div>
+          <ul class="p-list">
+            <li>包含基础诊断档全部交付物</li>
+            <li>百度 / Bing / 微信搜一搜全案占位</li>
+            <li>小红书 + B 站双轨内容模板搭建</li>
+            <li>私域转化 SOP 与渠道归因看板</li>
+          </ul>
+        </div>
+        <button class="p-btn">锁定增长陪跑档 →</button>
+      </article>
+
+      <article class="plan">
+        <div>
+          <div class="p-name">全案定制档</div>
+          <div class="p-sub">适合成长期品牌多渠道放量</div>
+          <div class="p-price">¥78,000 <small>/ 90天</small></div>
+          <ul class="p-list">
+            <li>专属 3 人增长小组驻场协同</li>
+            <li>KOL / 垂类博主矩阵置换执行</li>
+            <li>定制高转化活动页与数据大屏</li>
+            <li>团队内部增长体系培训交付</li>
+          </ul>
+        </div>
+        <button class="p-btn">预约定制沟通</button>
+      </article>
+    </section>
+
+    <footer class="footer">星云增长咨询 · 2026 商业提案专享页</footer>
+  </div>
+</body>
+</html>
