@@ -30,7 +30,8 @@
 | **04** | **私房烘焙每周现烤电子菜单**<br>烘焙店 / 甜品预订 / 社区小店 | Editorial Ivory<br>奶油焦糖杂志 | `8.2 KB` | ![Bakery Menu](previews/04-bakery-menu.png) | [04-artisan-bakery-menu.html](templates/04-artisan-bakery-menu.html) |
 | **05** | **独立工具 / 创作者 30 秒合作速览页**<br>商务合作 / 产品一页纸介绍 | Clean Executive<br>极简指标卡片 | `4.7 KB` | ![Creator Brief](previews/05-creator-brief.png) | [05-creator-collab-brief.html](templates/05-creator-collab-brief.html) |
 | **06** | **MonoLab-01 浏览器单文件模拟合成器**<br>Web Audio API + 实时示波器 + 16 步进音序器 | Tactile Dark<br>现代磨砂深空 | `20.5 KB` | ![Audio Synth](previews/06-audio-synth.png) | [06-web-audio-synth-lab.html](templates/06-web-audio-synth-lab.html) |
-| **07** | **屿白指尖 · 日式美甲工作室交互价目表**<br>美甲美睫工作室 / 实时勾选算价与一键复制预约清单 | Editorial Ivory<br>暖白杂志纸感 | `13.6 KB` | ![Nail Studio Menu](previews/07-nail-menu.png) | [07-nail-studio-price-menu.html](templates/07-nail-studio-price-menu.html) |
+| **07** | **屿白指尖 · 日式美甲工作室交互价目表**<br>Canvas 香槟金微粒子 + 3D 磁吸微倾 + 甲片流光试色 + 实时算价 | Editorial Ivory<br>暖白杂志纸感 | `25.6 KB` | ![Nail Studio Menu](previews/07-nail-menu.png) | [07-nail-studio-price-menu.html](templates/07-nail-studio-price-menu.html) |
+| **08** | **AI 独立创造者沙龙 · 客资预约表单页**<br>Canvas 星轨连线微粒子 + 3D 卡片 + 标准语义 `<form>`（支持上云自动收客） | Tactile Dark<br>现代磨砂深空 | `11.8 KB` | ![Event Lead Form](previews/08-event-lead-form.png) | [08-v5-lead-capture-event.html](templates/08-v5-lead-capture-event.html) |
 
 ---
 
