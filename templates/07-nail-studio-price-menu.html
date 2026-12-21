@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>屿白指尖 · 独立日式美甲工作室价目表与在线估价</title>
+  <title>屿白指尖 · 日式美甲工作室交互价目表（动态微粒子版）</title>
   <style>
     :root {
       --paper: #FAF6F0;
-      --card: #FFFFFF;
+      --card: rgba(255, 255, 255, 0.86);
       --ink: #231C18;
       --muted: #786D65;
-      --line: #E6DDD3;
+      --line: rgba(214, 201, 187, 0.72);
       --accent: #B4532A;
-      --accent-soft: #F7EAE3;
+      --accent-glow: rgba(180, 83, 42, 0.22);
+      --accent-soft: rgba(247, 234, 227, 0.9);
       --sage: #2F5D50;
-      --sage-soft: #E8F1EE;
+      --sage-soft: rgba(232, 241, 238, 0.92);
+      --gold: #D4A373;
       --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
@@ -22,18 +24,58 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--paper);
+      background:
+        radial-gradient(900px 520px at 12% -5%, rgba(212, 163, 115, 0.16), transparent 60%),
+        radial-gradient(760px 480px at 90% 105%, rgba(47, 93, 80, 0.10), transparent 60%),
+        var(--paper);
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.55;
       padding: 28px 20px 64px;
+      min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Ambient Canvas Particle Layer */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .sheet {
-      max-width: 1080px;
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
       margin: 0 auto;
     }
+
+    /* Staggered Entrance Keyframes */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes nailGloss {
+      0%, 100% { transform: translate(-18%, -18%) rotate(18deg); opacity: 0.72; }
+      50% { transform: translate(22%, 14%) rotate(18deg); opacity: 0.95; }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateX(-10px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .reveal { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .d1 { animation-delay: 0.06s; }
+    .d2 { animation-delay: 0.14s; }
+    .d3 { animation-delay: 0.22s; }
 
     /* Editorial Masthead */
     .masthead {
@@ -49,11 +91,25 @@
 
     .brand-kicker {
       font-size: 11px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 0 rgba(47, 93, 80, 0.5);
+      animation: pulseSage 2.2s infinite;
+    }
+    @keyframes pulseSage {
+      0% { box-shadow: 0 0 0 0 rgba(47, 93, 80, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(47, 93, 80, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(47, 93, 80, 0); }
     }
 
     .masthead h1 {
@@ -64,24 +120,11 @@
       line-height: 1.15;
     }
 
-    .masthead-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .studio-meta {
-      text-align: right;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .masthead-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .studio-meta { text-align: right; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
     .studio-meta strong { color: var(--ink); font-weight: 700; }
 
-    /* Highlight Metrics Strip */
+    /* Interactive Metric Cards with 3D Tilt */
     .strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -91,91 +134,137 @@
 
     .stat-box {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px 15px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
-
+    .stat-box:hover {
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(35, 28, 24, 0.08);
+    }
     .stat-box .k { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
-    .stat-box .v { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+    .stat-box .v { font-family: var(--serif); font-size: 23px; font-weight: 700; color: var(--ink); margin-top: 3px; }
     .stat-box .v span { font-family: var(--sans); font-size: 12px; color: var(--sage); font-weight: 600; margin-left: 4px; }
 
-    /* Layout */
+    /* Interactive Nail Swatch Bar */
+    .swatch-panel {
+      margin-top: 18px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-left { display: flex; align-items: center; gap: 16px; }
+    .nail-preview {
+      width: 54px; height: 72px;
+      border-radius: 28px 28px 16px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(35, 28, 24, 0.18), inset 0 2px 6px rgba(255,255,255,0.65);
+      transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .nail-preview:hover { transform: scale(1.06) rotate(-3deg); }
+    .nail-gloss {
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.72) 50%, transparent 68%);
+      animation: nailGloss 3.4s ease-in-out infinite;
+    }
+    .swatch-info h3 { font-family: var(--serif); font-size: 17px; font-weight: 700; }
+    .swatch-info p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .swatch-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .swatch-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .swatch-btn.active {
+      background: var(--ink); color: #FAF6F0; border-color: var(--ink);
+      box-shadow: 0 6px 16px rgba(35, 28, 24, 0.22);
+    }
+    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* Main Layout */
     .main-grid {
       display: grid;
       grid-template-columns: 1.45fr 0.95fr;
       gap: 20px;
-      margin-top: 20px;
+      margin-top: 18px;
       align-items: start;
     }
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 20px 22px;
     }
 
     .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
     }
-
-    .sec-head h2 {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 700;
-    }
-
+    .sec-head h2 { font-family: var(--serif); font-size: 20px; font-weight: 700; }
     .sec-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sage);
-      background: var(--sage-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
+      font-size: 11px; font-weight: 700; color: var(--sage);
+      background: var(--sage-soft); padding: 3px 10px; border-radius: 999px;
     }
 
-    /* Interactive Menu Items */
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .menu-list { display: flex; flex-direction: column; gap: 10px; }
 
     .menu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 13px 15px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #FFFEFC;
+      border-radius: 13px;
+      background: rgba(255, 254, 252, 0.92);
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-
-    .menu-item:hover { border-color: #C9B9A9; }
+    .menu-item:hover {
+      transform: translateX(4px);
+      border-color: #C9B29B;
+      box-shadow: 0 8px 20px rgba(35, 28, 24, 0.06);
+    }
     .menu-item.selected {
       border-color: var(--accent);
       background: var(--accent-soft);
+      box-shadow: 0 8px 22px var(--accent-glow);
     }
 
     .item-left { display: flex; align-items: flex-start; gap: 11px; }
     .check-dot {
-      width: 18px; height: 18px; border-radius: 50%;
+      width: 20px; height: 20px; border-radius: 50%;
       border: 1.5px solid #BBAEA1;
-      margin-top: 3px; flex-shrink: 0;
+      margin-top: 2px; flex-shrink: 0;
       display: grid; place-items: center;
-      font-size: 11px; color: #fff; font-weight: 700;
+      font-size: 11px; color: #fff; font-weight: 800;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease;
     }
     .menu-item.selected .check-dot {
-      background: var(--accent); border-color: var(--accent);
+      background: var(--accent); border-color: var(--accent); transform: scale(1.1);
     }
 
     .item-name { font-size: 15px; font-weight: 700; color: var(--ink); }
@@ -185,108 +274,81 @@
       vertical-align: middle;
     }
     .item-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-
     .item-right { text-align: right; flex-shrink: 0; }
     .item-price { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); }
     .item-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Right column: Live Calculator + Care Policy */
+    /* Right Column: Live Calculator */
     .calc-card {
-      background: #1F1A17;
+      background: linear-gradient(160deg, #241E1B 0%, #161210 100%);
       color: #F7F2EC;
       border-radius: 16px;
       padding: 20px 22px;
+      box-shadow: 0 20px 44px rgba(22, 18, 16, 0.24);
+      border: 1px solid rgba(212, 163, 115, 0.22);
     }
 
-    .calc-kicker {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: #D8A98E;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .calc-title {
-      font-family: var(--serif);
-      font-size: 21px;
-      margin-top: 4px;
-      margin-bottom: 14px;
-    }
+    .calc-kicker { font-size: 11px; letter-spacing: 0.15em; color: #D8A98E; text-transform: uppercase; font-weight: 700; }
+    .calc-title { font-family: var(--serif); font-size: 21px; margin-top: 4px; margin-bottom: 14px; }
 
     .picked-list {
       border-top: 1px dashed rgba(255,255,255,0.18);
       border-bottom: 1px dashed rgba(255,255,255,0.18);
       padding: 12px 0;
-      min-height: 74px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      min-height: 78px;
+      display: flex; flex-direction: column; gap: 8px;
       font-size: 13px;
     }
-
-    .picked-row { display: flex; justify-content: space-between; color: #E7DDD4; }
+    .picked-row {
+      display: flex; justify-content: space-between; color: #EFE6DD;
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     .picked-empty { color: #9C8F84; font-size: 12.5px; }
 
-    .calc-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-top: 14px;
-    }
-
+    .calc-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
     .calc-total .lbl { font-size: 13px; color: #C7B9AC; }
-    .calc-total .sum { font-family: var(--serif); font-size: 30px; font-weight: 700; color: #F7C9AA; }
-
-    .calc-mins {
-      font-size: 12px;
-      color: #B4A699;
-      margin-top: 4px;
-      text-align: right;
-    }
+    .calc-total .sum { font-family: var(--serif); font-size: 32px; font-weight: 700; color: #F7C9AA; }
+    .calc-mins { font-size: 12px; color: #B4A699; margin-top: 4px; text-align: right; }
 
     .book-btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       margin-top: 16px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border: none;
-      border-radius: 10px;
-      background: var(--accent);
+      border-radius: 11px;
+      background: linear-gradient(135deg, #C45D33, #A34520);
       color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.04em;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer; letter-spacing: 0.04em;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 22px rgba(180, 83, 42, 0.34);
     }
-    .book-btn:hover { opacity: 0.93; }
+    .book-btn::after {
+      content: "";
+      position: absolute; top: 0; left: 0; width: 42%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+    }
+    .book-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(180, 83, 42, 0.44); }
+    .book-btn:active { transform: scale(0.98); }
 
     .policy-card {
       margin-top: 16px;
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px 20px;
     }
-
-    .policy-card h3 {
-      font-family: var(--serif);
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-
-    .policy-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
+    .policy-card h3 { font-family: var(--serif); font-size: 16px; margin-bottom: 10px; }
+    .policy-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--muted); }
     .policy-list li strong { color: var(--ink); }
 
     @media (max-width: 820px) {
       body { padding: 16px 14px 44px; }
-      .masthead h1 { font-size: 28px; }
+      .masthead h1 { font-size: 27px; }
       .studio-meta { text-align: left; }
       .strip { grid-template-columns: repeat(2, 1fr); }
       .main-grid { grid-template-columns: 1fr; }
@@ -295,10 +357,12 @@
   </style>
 </head>
 <body>
+  <canvas id="ambientCanvas"></canvas>
+
   <main class="sheet">
-    <header class="masthead">
+    <header class="masthead reveal">
       <div>
-        <div class="brand-kicker">YUBAI NAIL ATELIER · 2026 WINTER MENU</div>
+        <div class="brand-kicker"><span class="live-dot"></span> YUBAI NAIL ATELIER · 2026 WINTER INTERACTIVE MENU</div>
         <h1>屿白指尖 · 日式纯色与建构美甲价目</h1>
         <p class="masthead-sub">一对一预约制独立工作室 · 全程日本进口可卸环保胶 · 零隐形推销</p>
       </div>
@@ -309,29 +373,43 @@
       </div>
     </header>
 
-    <section class="strip">
-      <div class="stat-box">
+    <section class="strip reveal d1">
+      <div class="stat-box tilt-card">
         <div class="k">招牌单色建构</div>
         <div class="v">¥128<span>含俄式死皮</span></div>
       </div>
-      <div class="stat-box">
+      <div class="stat-box tilt-card">
         <div class="k">持久度实测</div>
         <div class="v">35天<span>平均留存</span></div>
       </div>
-      <div class="stat-box">
+      <div class="stat-box tilt-card">
         <div class="k">色胶可选</div>
         <div class="v">260+<span>日韩一线色</span></div>
       </div>
-      <div class="stat-box">
+      <div class="stat-box tilt-card">
         <div class="k">老客复购率</div>
         <div class="v">84%<span>零办卡套路</span></div>
       </div>
     </section>
 
-    <section class="main-grid">
+    <!-- Interactive Live Nail Swatch Simulator -->
+    <section class="swatch-panel reveal d2">
+      <div class="swatch-left">
+        <div class="nail-preview" id="nailPreview" style="background: radial-gradient(circle at 35% 28%, #FCE8E2, #E6B5A7 55%, #C68A7B 100%);">
+          <div class="nail-gloss"></div>
+        </div>
+        <div class="swatch-info">
+          <h3 id="swatchName">冰透裸粉 · 职场通勤显白款</h3>
+          <p id="swatchNote">日系高透冰肌底色，黄皮友好，35 天自然长出无明显断层</p>
+        </div>
+      </div>
+      <div class="swatch-tabs" id="swatchTabs"></div>
+    </section>
+
+    <section class="main-grid reveal d3">
       <div class="card">
         <div class="sec-head">
-          <h2>基础与招牌款式（点击勾选实时算价）</h2>
+          <h2>基础与招牌款式（点击勾选触发实时算价）</h2>
           <span class="sec-tag">明码标价 · 含基础护理</span>
         </div>
         <div class="menu-list" id="menuList"></div>
@@ -363,6 +441,140 @@
   </main>
 
   <script>
+    /* 1. Ambient Champagne-Gold Floating Particles + Click Sparkle Bursts */
+    const canvas = document.getElementById("ambientCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0;
+    const mouse = { x: -999, y: -999 };
+    const ambient = [];
+    const bursts = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const P_COUNT = W < 600 ? 26 : 48;
+    for (let i = 0; i < P_COUNT; i++) {
+      ambient.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.4 + Math.random() * 2.8,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -0.15 - Math.random() * 0.32,
+        a: 0.16 + Math.random() * 0.32,
+        hue: Math.random() > 0.35 ? "212, 163, 115" : "180, 83, 42"
+      });
+    }
+
+    function spawnBurst(x, y, color = "180, 83, 42") {
+      for (let i = 0; i < 14; i++) {
+        const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.35;
+        const spd = 1.6 + Math.random() * 3.2;
+        bursts.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 1.8 + Math.random() * 2.2,
+          life: 1,
+          color
+        });
+      }
+    }
+
+    window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of ambient) {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 130 && dist > 1) {
+          p.x -= (dx / dist) * 0.45;
+          p.y -= (dy / dist) * 0.45;
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        if (p.x < -10) p.x = W + 10;
+        if (p.x > W + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.hue}, ${p.a})`;
+        ctx.fill();
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.94;
+        b.vy *= 0.94;
+        b.life -= 0.032;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${b.color}, ${b.life * 0.85})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    /* 2. 3D Magnetic Micro-Tilt on Stat Cards */
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -9;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+        card.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(600px) rotateX(0) rotateY(0) translateY(0)";
+      });
+    });
+
+    /* 3. Interactive Nail Color Swatches */
+    const SWATCHES = [
+      { label: "冰透裸粉", dot: "#E6B5A7", name: "冰透裸粉 · 职场通勤显白款", note: "日系高透冰肌底色，黄皮友好，35 天自然长出无明显断层", bg: "radial-gradient(circle at 35% 28%, #FCE8E2, #E6B5A7 55%, #C68A7B 100%)" },
+      { label: "焦糖琥珀", dot: "#B85C2E", name: "焦糖琥珀 · 秋冬氛围玻璃感", note: "多层晕染琉璃琥珀质感，配大衣毛衣高级感拉满", bg: "radial-gradient(circle at 32% 25%, #F4C382, #C4682E 52%, #6E2C12 100%)" },
+      { label: "瓷白猫眼", dot: "#D6DDE2", name: "极细玻璃珠猫眼 · 灵动流光", note: "超细瓷白磁粉追光猫眼，指尖随光线流动细腻星芒", bg: "radial-gradient(circle at 40% 30%, #FFFFFF, #D7E1E8 48%, #8F9EA8 100%)" },
+      { label: "鼠尾草冷茶", dot: "#6B8F80", name: "鼠尾草冷茶 · 低饱和清冷风", note: "小众法式高级灰绿调，自带清冷感不撞款", bg: "radial-gradient(circle at 35% 26%, #DCE9E2, #7A9E8E 55%, #3E5D50 100%)" }
+    ];
+    let activeSwatch = 0;
+    const swatchTabs = document.getElementById("swatchTabs");
+    const nailPreview = document.getElementById("nailPreview");
+    const swatchName = document.getElementById("swatchName");
+    const swatchNote = document.getElementById("swatchNote");
+
+    function renderSwatches() {
+      swatchTabs.innerHTML = "";
+      SWATCHES.forEach((sw, i) => {
+        const btn = document.createElement("button");
+        btn.className = "swatch-btn" + (i === activeSwatch ? " active" : "");
+        btn.innerHTML = `<span class="swatch-dot" style="background:${sw.dot}"></span>${sw.label}`;
+        btn.addEventListener("click", e => {
+          activeSwatch = i;
+          nailPreview.style.background = sw.bg;
+          swatchName.textContent = sw.name;
+          swatchNote.textContent = sw.note;
+          spawnBurst(e.clientX, e.clientY, "212, 163, 115");
+          renderSwatches();
+        });
+        swatchTabs.appendChild(btn);
+      });
+    }
+    renderSwatches();
+
+    /* 4. Interactive Price Calculator with Smooth Number Tween */
     const SERVICES = [
       { id: 1, name: "日系高透单色 + 俄式精修前置", badge: "人气TOP1", desc: "含精细去死皮、高点建构塑形、进口封层", price: 128, mins: 70, picked: true },
       { id: 2, name: "极细玻璃珠猫眼 / 瓷白极光粉", badge: "显白推荐", desc: "全手 10 指猫眼磁粉或极光镜面，含建构加厚", price: 168, mins: 85, picked: false },
@@ -377,8 +589,26 @@
     const sumPrice = document.getElementById("sumPrice");
     const sumTime = document.getElementById("sumTime");
     const copyBtn = document.getElementById("copyBtn");
+    let displayedPrice = 206;
 
-    function render() {
+    function tweenPrice(target) {
+      const start = displayedPrice;
+      const diff = target - start;
+      if (diff === 0) { sumPrice.textContent = `¥${target}`; return; }
+      const t0 = performance.now();
+      const dur = 280;
+      function step(now) {
+        const k = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        const cur = Math.round(start + diff * eased);
+        sumPrice.textContent = `¥${cur}`;
+        if (k < 1) requestAnimationFrame(step);
+        else displayedPrice = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderMenu(animatePrice = false) {
       menuList.innerHTML = "";
       SERVICES.forEach(item => {
         const div = document.createElement("div");
@@ -396,9 +626,10 @@
             <div class="item-time">约 ${item.mins} 分钟</div>
           </div>
         `;
-        div.addEventListener("click", () => {
+        div.addEventListener("click", e => {
           item.picked = !item.picked;
-          render();
+          spawnBurst(e.clientX, e.clientY, item.picked ? "180, 83, 42" : "120, 109, 101");
+          renderMenu(true);
         });
         menuList.appendChild(div);
       });
@@ -411,13 +642,15 @@
       }
       const total = chosen.reduce((a, b) => a + b.price, 0);
       const mins = chosen.reduce((a, b) => a + b.mins, 0);
-      sumPrice.textContent = `¥${total}`;
+      if (animatePrice) tweenPrice(total);
+      else { displayedPrice = total; sumPrice.textContent = `¥${total}`; }
       sumTime.textContent = `预计服务时长：约 ${mins} 分钟`;
     }
 
-    copyBtn.addEventListener("click", () => {
+    copyBtn.addEventListener("click", e => {
       const chosen = SERVICES.filter(s => s.picked);
       if (!chosen.length) return;
+      spawnBurst(e.clientX, e.clientY, "212, 163, 115");
       const total = chosen.reduce((a, b) => a + b.price, 0);
       const text = `【屿白指尖预约清单】\n` + chosen.map(s => `- ${s.name} (¥${s.price})`).join("\n") + `\n预估合计：¥${total}`;
       if (navigator.clipboard) navigator.clipboard.writeText(text);
@@ -425,7 +658,7 @@
       setTimeout(() => { copyBtn.textContent = "复制已选清单发给美甲师预约"; }, 2200);
     });
 
-    render();
+    renderMenu(false);
   </script>
 </body>
 </html>
