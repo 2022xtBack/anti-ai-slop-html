@@ -33,6 +33,7 @@
 | **07** | **屿白指尖 · 日式美甲工作室交互价目表**<br>Canvas 香槟金微粒子 + 3D 磁吸微倾 + 甲片流光试色 + 实时算价 | Editorial Ivory<br>暖白杂志纸感 | `25.6 KB` | ![Nail Studio Menu](previews/07-nail-menu.png) | [07-nail-studio-price-menu.html](templates/07-nail-studio-price-menu.html) |
 | **08** | **AI 独立创造者沙龙 · 客资预约表单页**<br>Canvas 星轨连线微粒子 + 3D 卡片 + 标准语义 `<form>`（支持上云自动收客） | Tactile Dark<br>现代磨砂深空 | `11.8 KB` | ![Event Lead Form](previews/08-event-lead-form.png) | [08-v5-lead-capture-event.html](templates/08-v5-lead-capture-event.html) |
 | **09** | **松间语研 · 雅思口语 1v1 独立私教预约页**<br>松绿暖金 Canvas 光尘粒子 + 3D 磁吸微倾 + 套餐价格缓动 + 时段联动标准 `<form>` | Editorial Ivory<br>暖白松绿私教风 | `28.6 KB` | ![Private Tutor Booking](previews/09-private-tutor-booking.png) | [09-private-tutor-booking.html](templates/09-private-tutor-booking.html) |
+| **10** | **山屿栖 · 阳朔精品民宿直订查房预约页**<br>暖阳漂浮微粒子 + 3D 微倾 + 房型/晚数实时算价 + 管家直订标准 `<form>` | Editorial Ivory<br>暖白陶土山水风 | `23.9 KB` | ![Homestay Booking](previews/10-boutique-homestay-booking.png) | [10-boutique-homestay-booking.html](templates/10-boutique-homestay-booking.html) |
 
 ---
 
