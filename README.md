@@ -34,6 +34,7 @@
 | **08** | **AI 独立创造者沙龙 · 客资预约表单页**<br>Canvas 星轨连线微粒子 + 3D 卡片 + 标准语义 `<form>`（支持上云自动收客） | Tactile Dark<br>现代磨砂深空 | `11.8 KB` | ![Event Lead Form](previews/08-event-lead-form.png) | [08-v5-lead-capture-event.html](templates/08-v5-lead-capture-event.html) |
 | **09** | **松间语研 · 雅思口语 1v1 独立私教预约页**<br>松绿暖金 Canvas 光尘粒子 + 3D 磁吸微倾 + 套餐价格缓动 + 时段联动标准 `<form>` | Editorial Ivory<br>暖白松绿私教风 | `28.6 KB` | ![Private Tutor Booking](previews/09-private-tutor-booking.png) | [09-private-tutor-booking.html](templates/09-private-tutor-booking.html) |
 | **10** | **山屿栖 · 阳朔精品民宿直订查房预约页**<br>暖阳漂浮微粒子 + 3D 微倾 + 房型/晚数实时算价 + 管家直订标准 `<form>` | Editorial Ivory<br>暖白陶土山水风 | `23.9 KB` | ![Homestay Booking](previews/10-boutique-homestay-booking.png) | [10-boutique-homestay-booking.html](templates/10-boutique-homestay-booking.html) |
+| **11** | **白昼照相馆 · 独立人像/职场形象照预约页**<br>柔光光斑微粒子 + 3D 微倾 + 套餐加选多维算价 + 档期标准 `<form>` | Swiss Gallery<br>宣纸画廊极简风 | `24.1 KB` | ![Portrait Studio](previews/11-portrait-studio-booking.png) | [11-portrait-studio-booking.html](templates/11-portrait-studio-booking.html) |
 
 ---
 
