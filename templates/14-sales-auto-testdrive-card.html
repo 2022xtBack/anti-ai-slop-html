@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="星途智行中心 · 首席交付顾问陆景深 VIP 试驾与金融月供试算卡片，支持车型配置切换、分期算价与一键约上门试驾。" />
+  <title>星途智行中心 · 首席汽车顾问 VIP 试驾与底价名片</title>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #141B24;
+      --ink: #F1F5F9;
+      --muted: #94A3B8;
+      --ice: #38BDF8;
+      --ice-deep: #0284C7;
+      --ice-soft: rgba(56, 189, 248, 0.12);
+      --line: rgba(148, 163, 184, 0.22);
+      --radius: 18px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+
+    #gridCanvas, #sparkCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    #gridCanvas { z-index: 0; }
+    #sparkCanvas { z-index: 40; }
+
+    .wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 26px 20px 64px; }
+
+    .masthead {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1px solid var(--line);
+      margin-bottom: 26px; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand-cn { font-size: 22px; font-weight: 800; letter-spacing: 0.08em; color: #FFFFFF; }
+    .brand-en { font-size: 11px; letter-spacing: 0.18em; color: var(--ice); text-transform: uppercase; }
+    .pill {
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--ice-soft); border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #7DD3FC; font-size: 12.5px; font-weight: 600;
+    }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 22px; margin-bottom: 28px; }
+    .card {
+      background: linear-gradient(155deg, rgba(22, 30, 42, 0.96) 0%, rgba(14, 19, 27, 0.98) 100%);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+      transition: transform 0.22s ease; transform-style: preserve-3d;
+    }
+    .tilt::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
+      opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+    }
+    .tilt:hover::after { opacity: 1; }
+
+    .hero-main { padding: 34px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      color: #7DD3FC; background: var(--ice-soft); padding: 4px 11px; border-radius: 6px; margin-bottom: 12px;
+    }
+    .hero-main h1 { font-size: 35px; line-height: 1.24; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .hero-main p { font-size: 14.5px; color: var(--muted); }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .metric { background: rgba(255,255,255,0.03); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 12px; }
+    .metric strong { display: block; font-size: 24px; font-weight: 800; color: #7DD3FC; line-height: 1.15; }
+    .metric span { font-size: 12px; color: var(--muted); }
+
+    .adv-card { padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .adv-top { display: flex; align-items: center; gap: 15px; }
+    .adv-svg { width: 66px; height: 66px; border-radius: 50%; border: 2px solid var(--ice); flex-shrink: 0; }
+    .adv-name { font-size: 21px; font-weight: 800; color: #FFFFFF; }
+    .adv-role { font-size: 13px; color: #7DD3FC; margin-top: 2px; }
+    .perks { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #CBD5E1; }
+    .perks li { display: flex; gap: 9px; }
+    .perks span:first-child { color: var(--ice); font-weight: 800; }
+    .bonus-box {
+      padding: 13px 15px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.10); border-left: 3px solid var(--ice);
+      font-size: 13px; color: #E0F2FE;
+    }
+
+    .split { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: start; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow);
+    }
+    .p-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
+    .p-head h2 { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+    .p-head small { font-size: 12px; color: var(--muted); }
+
+    .trims { display: flex; flex-direction: column; gap: 11px; margin-bottom: 18px; }
+    .trim-btn {
+      width: 100%; text-align: left; background: rgba(255,255,255,0.02);
+      border: 1.5px solid rgba(255,255,255,0.09); border-radius: 13px;
+      padding: 15px 16px; cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; color: var(--ink); transition: all 0.2s ease;
+    }
+    .trim-btn:hover { border-color: var(--ice); transform: translateY(-1px); }
+    .trim-btn.active { background: rgba(56, 189, 248, 0.11); border-color: var(--ice); }
+    .t-name { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .t-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--ice); color: #0D1117; font-weight: 800; }
+    .t-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .t-price { font-size: 20px; font-weight: 800; color: #7DD3FC; white-space: nowrap; }
+
+    .term-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 18px; }
+    .term-btn {
+      border: 1.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
+      border-radius: 10px; padding: 10px; cursor: pointer; color: var(--ink);
+      font-size: 13px; font-weight: 600; transition: all 0.18s ease;
+    }
+    .term-btn.active { background: var(--ice); border-color: var(--ice); color: #0D1117; font-weight: 800; }
+
+    .finance-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      padding: 16px 18px; border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .f-item small { display: block; font-size: 12px; color: var(--muted); }
+    .f-item strong { display: block; font-size: 23px; font-weight: 800; color: #7DD3FC; margin-top: 2px; }
+
+    .form { display: flex; flex-direction: column; gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 600; color: #E2E8F0; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1.5px solid rgba(255,255,255,0.12);
+      background: #0B0F15; border-radius: 10px; padding: 11px 13px;
+      font-size: 14px; color: var(--ink); font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--ice); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .locked { background: rgba(56, 189, 248, 0.11) !important; color: #BAE6FD !important; font-weight: 600; }
+    .submit-btn {
+      margin-top: 4px; width: 100%; border: none; border-radius: 11px; padding: 14px 18px;
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+    .submit-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    .note { font-size: 12px; color: var(--muted); text-align: center; }
+
+    .toast {
+      display: none; margin-top: 12px; padding: 13px 15px; border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid var(--ice);
+      color: #E0F2FE; font-size: 13px;
+    }
+    .toast.show { display: block; }
+
+    .foot {
+      margin-top: 30px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    @media (max-width: 860px) { .hero, .split { grid-template-columns: 1fr; } .hero-main h1 { font-size: 27px; } }
+    @media (max-width: 480px) {
+      .wrap { padding: 16px 14px 42px; }
+      .hero-main, .adv-card, .panel { padding: 18px 15px; }
+      .hero-main h1 { font-size: 23px; }
+      .metrics { gap: 8px; } .metric { padding: 10px 8px; } .metric strong { font-size: 20px; }
+      .finance-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gridCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-cn">星途智行中心</span>
+        <span class="brand-en">PREMIUM EV SHOWROOM · VIP CARD</span>
+      </div>
+      <div class="pill">⚡ 12 月置换补贴至高 ¥15,000 · 支持上门试驾</div>
+    </header>
+
+    <section class="hero">
+      <article class="card hero-main tilt">
+        <div>
+          <span class="eyebrow">官方直营体验中心 · 0 套路透明落地价</span>
+          <h1>30 秒算清首付月供与置换补贴，一键预约高阶智驾上门试驾</h1>
+          <p>
+            全系标配 800V 高压快充与城市无图智驾，无需跑门店排队。通过本名片直联交付顾问，即刻获取含保险、上牌与金融贴息的「一车一价透明落地明细单」。
+          </p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>316 台</strong><span>年度累计交付新车</span></div>
+          <div class="metric"><strong>2 小时</strong><span>最快上门试驾响应</span></div>
+          <div class="metric"><strong>¥0</strong><span>全程无金融服务费</span></div>
+        </div>
+      </article>
+
+      <aside class="card adv-card tilt">
+        <div class="adv-top">
+          <svg class="adv-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="汽车顾问头像">
+            <circle cx="40" cy="40" r="38" fill="#182436" />
+            <circle cx="40" cy="30" r="13" fill="#E8D2BE" />
+            <path d="M18 68C22 53 30 48 40 48C50 48 58 53 62 68" fill="#0F172A" />
+            <path d="M35 48L40 59L45 48" fill="#38BDF8" />
+          </svg>
+          <div>
+            <div class="adv-name">陆景深 · 首席产品专家</div>
+            <div class="adv-role">官方认证金牌交付顾问 · 6 年新能源经验</div>
+          </div>
+        </div>
+        <ul class="perks">
+          <li><span>✓</span><span>支持带车上门试驾（公司楼下 / 小区门口均可）</span></li>
+          <li><span>✓</span><span>免费提供二手车高价置换评估 + 省补/国补代办</span></li>
+          <li><span>✓</span><span>随车申请官方充电桩权益与原厂龙膜大礼包</span></li>
+        </ul>
+        <div class="bonus-box">
+          本月通过本名片锁单，额外赠送「2 次官方基础保养 + 优先配车通道」。
+        </div>
+      </aside>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <div class="p-head">
+          <h2>1. 选心仪版本 · 实时算分期月供</h2>
+          <small>默认 20% 首付 · 官方低息 2.49%</small>
+        </div>
+
+        <div class="trims">
+          <button type="button" class="trim-btn active" data-trim="620km 后驱智享版" data-price="21.99">
+            <div>
+              <div class="t-name">620km 后驱智享版 <span class="t-badge">性价比王</span></div>
+              <div class="t-meta">800V 碳化硅平台 · 15 分钟补能 400km · 标配高速 NOA</div>
+            </div>
+            <div class="t-price">21.99 万</div>
+          </button>
+
+          <button type="button" class="trim-btn" data-trim="750km 长续航激光智驾版" data-price="24.99">
+            <div>
+              <div class="t-name">750km 激光智驾版 <span class="t-badge">主销首选</span></div>
+              <div class="t-meta">激光雷达 + 城市无图智驾 · 空气悬架 · 零重力座椅</div>
+            </div>
+            <div class="t-price">24.99 万</div>
+          </button>
+
+          <button type="button" class="trim-btn" data-trim="680km 四驱性能旗舰版" data-price="28.99">
+            <div>
+              <div class="t-name">680km 四驱性能旗舰版</div>
+              <div class="t-meta">双电机 3.4 秒破百 · Brembo 卡钳 · 21 扬声器殿堂音响</div>
+            </div>
+            <div class="t-price">28.99 万</div>
+          </button>
+        </div>
+
+        <div class="p-head" style="margin-bottom:10px;">
+          <h2 style="font-size:16px;">选择金融分期期数</h2>
+          <small>自动同步右侧试驾预约单</small>
+        </div>
+        <div class="term-row">
+          <button type="button" class="term-btn" data-term="24">24 期（2年）</button>
+          <button type="button" class="term-btn active" data-term="36">36 期（3年）</button>
+          <button type="button" class="term-btn" data-term="60">60 期（5年）</button>
+        </div>
+
+        <div class="finance-box">
+          <div class="f-item"><small>20% 参考首付</small><strong id="carDown">4.40 万</strong></div>
+          <div class="f-item"><small>参考月供（含低息）</small><strong id="carMonth">¥5,078 / 月</strong></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <h2>2. 约上门试驾 / 询真实底价单</h2>
+          <small>提交后顾问 15 分钟内发报价明细</small>
+        </div>
+
+        <form id="carForm" class="form" action="" method="post">
+          <div class="field">
+            <label for="carClient">您的称呼 *</label>
+            <input id="carClient" name="client_name" type="text" placeholder="例如：张先生 / 陈女士" required />
+          </div>
+          <div class="field">
+            <label for="carContact">微信号或手机号 *</label>
+            <input id="carContact" name="contact" type="text" placeholder="用于发送完整落地报价单与试驾确认" required />
+          </div>
+          <div class="field">
+            <label for="driveMode">预约方式 *</label>
+            <select id="driveMode" name="drive_mode" required>
+              <option value="顾问带车上门试驾（免费）" selected>顾问带车上门试驾（免费）</option>
+              <option value="周末到展厅深度试驾体验">周末到展厅深度试驾体验</option>
+              <option value="暂不试驾，先微信发落地底价单">暂不试驾，先微信发落地底价单</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="carPlan">意向车型与金融试算</label>
+            <input id="carPlan" name="selected_car" type="text" class="locked" value="620km 后驱智享版（21.99万）｜36期·首付4.40万·月供¥5,078" readonly />
+          </div>
+          <div class="field">
+            <label for="carNote">是否有旧车置换 / 关注点（选填）</label>
+            <textarea id="carNote" name="remark" rows="2" placeholder="例如：有一台 2020 款燃油车想置换、关注冬季续航…"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">立即预约试驾 &amp; 获取透明底价单</button>
+          <p class="note">官方直营透明报价，承诺不乱拨推销电话</p>
+        </form>
+        <div id="carToast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>星途智行中心 · 首席交付顾问陆景深 VIP 商务名片</span>
+      <span>高端商务互动卡片样板 · 兼容轻页工坊 v5.0 客资表单自动收客</span>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Tech Showroom Node Network Canvas
+    (function initNet() {
+      const c = document.getElementById('gridCanvas'), ctx = c.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mouse = { x: -999, y: -999 };
+      const pts = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 1440, y: Math.random() * 900,
+        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: 1.6 + Math.random() * 1.4
+      }));
+      function resize() { w = window.innerWidth; h = window.innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      resize();
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i]; p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.24)'; ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 130) {
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - d / 130) * 0.08})`; ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // 2. Click Sparks
+    const sc = document.getElementById('sparkCanvas'), sctx = sc.getContext('2d');
+    let sparks = [];
+    function resizeSpark() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sc.width = window.innerWidth * dpr; sc.height = window.innerHeight * dpr; sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeSpark); resizeSpark();
+    function burst(x, y) {
+      const cols = ['#38BDF8', '#7DD3FC', '#E2E8F0', '#0284C7'];
+      for (let i = 0; i < 12; i++) {
+        const a = (Math.PI * 2 * i) / 12 + Math.random() * 0.3, s = 1.6 + Math.random() * 2.4;
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, r: 2.1, c: cols[i % 4] });
+      }
+    }
+    (function draw() {
+      sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      sparks = sparks.filter((p) => p.life > 0.04);
+      for (const p of sparks) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life *= 0.91;
+        sctx.globalAlpha = p.life; sctx.fillStyle = p.c;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sctx.fill();
+      }
+      sctx.globalAlpha = 1; requestAnimationFrame(draw);
+    })();
+
+    // 3. 3D Magnetic Tilt
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', `${px * 100}%`); card.style.setProperty('--my', `${py * 100}%`);
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 4.5}deg) rotateY(${(px - 0.5) * 5.5}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)'; });
+    });
+
+    // 4. Car Finance Calculator & Form Sync
+    let trimName = '620km 后驱智享版', carPrice = 21.99, term = 36;
+    let shownDown = 4.40, shownMonth = 5078;
+    const downEl = document.getElementById('carDown'), monthEl = document.getElementById('carMonth'), planInput = document.getElementById('carPlan');
+
+    function calcCar(x, y) {
+      const targetDown = +(carPrice * 0.2).toFixed(2);
+      const loan = carPrice * 0.8 * 10000;
+      const r = 0.0249 / 12;
+      const targetMonth = Math.round(loan * r * Math.pow(1 + r, term) / (Math.pow(1 + r, term) - 1));
+      const sD = shownDown, sM = shownMonth, t0 = performance.now();
+      function frame(now) {
+        const t = Math.min((now - t0) / 250, 1), e = 1 - Math.pow(1 - t, 3);
+        downEl.textContent = `${(sD + (targetDown - sD) * e).toFixed(2)} 万`;
+        monthEl.textContent = `¥${Math.round(sM + (targetMonth - sM) * e).toLocaleString()} / 月`;
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      shownDown = targetDown; shownMonth = targetMonth; requestAnimationFrame(frame);
+      planInput.value = `${trimName}（${carPrice}万）｜${term}期·首付${targetDown.toFixed(2)}万·月供¥${targetMonth.toLocaleString()}`;
+      if (x && y) burst(x, y);
+    }
+
+    document.querySelectorAll('.trim-btn').forEach((b) => b.addEventListener('click', (e) => {
+      document.querySelectorAll('.trim-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); trimName = b.dataset.trim; carPrice = Number(b.dataset.price);
+      calcCar(e.clientX, e.clientY);
+    }));
+    document.querySelectorAll('.term-btn').forEach((b) => b.addEventListener('click', (e) => {
+      document.querySelectorAll('.term-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); term = Number(b.dataset.term);
+      calcCar(e.clientX, e.clientY);
+    }));
+
+    document.getElementById('carForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('carClient').value.trim() || '车主';
+      const toast = document.getElementById('carToast');
+      toast.innerHTML = `✅ <strong>${name}，试驾与底价单申请已收到！</strong><br>配置：${planInput.value}<br>（上线轻页工坊 v5.0 后，顾问微信与邮箱将实时收到本条试驾线索）`;
+      toast.classList.add('show');
+      const rect = e.target.querySelector('.submit-btn').getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  </script>
+</body>
+</html>

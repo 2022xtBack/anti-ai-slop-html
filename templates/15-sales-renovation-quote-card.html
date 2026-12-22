@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="栖木空间全案设计 · 首席设计顾问林墨白 VIP 商务卡片，支持按房屋面积与风格实时估测装修预算并预约免费上门量房。" />
+  <title>栖木空间全案设计 · 装修预算试算与免费量房名片</title>
+  <style>
+    :root {
+      --bg: #F8F5F0;
+      --card: #FFFFFF;
+      --warm: #EFEAE1;
+      --ink: #1C1B19;
+      --muted: #615B53;
+      --brass: #A67B48;
+      --brass-deep: #855F33;
+      --brass-soft: rgba(166, 123, 72, 0.12);
+      --line: #E3DBCE;
+      --radius: 18px;
+      --shadow: 0 20px 48px rgba(28, 27, 25, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+
+    #dustCanvas, #sparkCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    #dustCanvas { z-index: 0; }
+    #sparkCanvas { z-index: 40; }
+
+    .wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 26px 20px 64px; }
+
+    .masthead {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 2px solid var(--ink);
+      margin-bottom: 26px; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand-cn {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 24px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .brand-en { font-size: 11px; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; }
+    .badge {
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--brass-soft); border: 1px solid rgba(166, 123, 72, 0.34);
+      color: var(--brass-deep); font-size: 12.5px; font-weight: 700;
+    }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 22px; margin-bottom: 28px; }
+    .box {
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      position: relative; overflow: hidden; transition: transform 0.22s ease; transform-style: preserve-3d;
+    }
+    .tilt::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(166, 123, 72, 0.12), transparent 60%);
+      opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+    }
+    .tilt:hover::after { opacity: 1; }
+
+    .hero-main {
+      background: var(--card); border: 1px solid var(--line);
+      padding: 34px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--brass-deep); background: var(--brass-soft);
+      padding: 4px 11px; border-radius: 6px; margin-bottom: 12px;
+    }
+    .hero-main h1 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 35px; line-height: 1.24; color: var(--ink); margin-bottom: 12px;
+    }
+    .hero-main p { font-size: 14.5px; color: var(--muted); }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 18px; border-top: 1px dashed var(--line); }
+    .metric { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .metric strong { display: block; font-family: Georgia, serif; font-size: 24px; color: var(--brass-deep); line-height: 1.15; }
+    .metric span { font-size: 12px; color: var(--muted); }
+
+    .designer-card {
+      background: linear-gradient(155deg, #24211D 0%, #161513 100%);
+      color: #F8F5F0; padding: 30px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .d-top { display: flex; align-items: center; gap: 15px; }
+    .d-svg { width: 66px; height: 66px; border-radius: 50%; border: 2px solid #D4B082; flex-shrink: 0; }
+    .d-name { font-family: "Songti SC", "STSong", serif; font-size: 22px; font-weight: 700; color: #FFFDF9; }
+    .d-role { font-size: 13px; color: #D4B082; margin-top: 2px; }
+    .d-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #E4DED4; }
+    .d-list li { display: flex; gap: 9px; }
+    .d-list span:first-child { color: #D4B082; }
+    .d-quote {
+      padding: 13px 15px; border-radius: 12px;
+      background: rgba(212, 176, 130, 0.10); border-left: 3px solid #D4B082;
+      font-size: 13px; color: #F0E8DC;
+    }
+
+    .split { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: start; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow);
+    }
+    .p-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
+    .p-head h2 { font-family: "Songti SC", "STSong", serif; font-size: 21px; }
+    .p-head small { font-size: 12px; color: var(--muted); }
+
+    .styles { display: flex; flex-direction: column; gap: 11px; margin-bottom: 20px; }
+    .style-btn {
+      width: 100%; text-align: left; background: var(--bg);
+      border: 1.5px solid var(--line); border-radius: 13px;
+      padding: 15px 16px; cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; color: var(--ink); transition: all 0.2s ease;
+    }
+    .style-btn:hover { border-color: var(--brass); transform: translateY(-1px); }
+    .style-btn.active { background: #FDF8F0; border-color: var(--brass); box-shadow: 0 8px 20px rgba(166, 123, 72, 0.12); }
+    .s-name { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .s-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--ink); color: #F8F5F0; font-weight: 600; }
+    .s-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .s-rate { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--brass-deep); white-space: nowrap; }
+
+    .slider-wrap { margin-bottom: 18px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .slider-top strong { color: var(--brass-deep); font-size: 16px; }
+    input[type="range"] { width: 100%; accent-color: var(--brass); cursor: pointer; }
+
+    .quote-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      padding: 16px 18px; border-radius: 14px;
+      background: var(--warm); border: 1px solid var(--line);
+    }
+    .q-item small { display: block; font-size: 12px; color: var(--muted); }
+    .q-item strong { display: block; font-family: Georgia, serif; font-size: 23px; color: var(--brass-deep); margin-top: 2px; }
+
+    .form { display: flex; flex-direction: column; gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1.5px solid var(--line); background: #FCFBF8;
+      border-radius: 10px; padding: 11px 13px; font-size: 14px; color: var(--ink); font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(166, 123, 72, 0.14); background: #FFFFFF;
+    }
+    .locked { background: #FDF8F0 !important; color: var(--brass-deep) !important; font-weight: 600; }
+    .submit-btn {
+      margin-top: 4px; width: 100%; border: none; border-radius: 11px; padding: 14px 18px;
+      background: var(--ink); color: #F5E6CE; font-size: 15px; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .submit-btn:hover { background: #2E2B26; transform: translateY(-1px); }
+    .note { font-size: 12px; color: var(--muted); text-align: center; }
+
+    .toast {
+      display: none; margin-top: 12px; padding: 13px 15px; border-radius: 11px;
+      background: #FDF8F0; border: 1px solid #D4B082; color: #5C401D; font-size: 13px;
+    }
+    .toast.show { display: block; }
+
+    .foot {
+      margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    @media (max-width: 860px) { .hero, .split { grid-template-columns: 1fr; } .hero-main h1 { font-size: 27px; } }
+    @media (max-width: 480px) {
+      .wrap { padding: 16px 14px 42px; }
+      .hero-main, .designer-card, .panel { padding: 18px 15px; }
+      .hero-main h1 { font-size: 23px; }
+      .metrics { gap: 8px; } .metric { padding: 10px 8px; } .metric strong { font-size: 20px; }
+      .quote-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-cn">栖木空间</span>
+        <span class="brand-en">BESPOKE INTERIOR &amp; CABINETRY</span>
+      </div>
+      <div class="badge">✦ 免费上门量房 · 3 天出 3 套平面优化方案</div>
+    </header>
+
+    <section class="hero">
+      <article class="box hero-main tilt">
+        <div>
+          <span class="eyebrow">高端全案整装 &amp; 全屋定制 · 闭口合同零增项</span>
+          <h1>拉动面积滑块 10 秒估测全案预算，预约首席设计师免费量房</h1>
+          <p>
+            专攻 80–240㎡ 精装微改、毛坯全案与高定柜体落地。拒绝低价切入后期恶意增项，预算清单精确到每一块板材环保等级与五金型号，实景还原度 95%+。
+          </p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>96 套</strong><span>实景完工落地案例</span></div>
+          <div class="metric"><strong>95%+</strong><span>效果图实景还原度</span></div>
+          <div class="metric"><strong>0 增项</strong><span>闭口合同写入条款</span></div>
+        </div>
+      </article>
+
+      <aside class="box designer-card tilt">
+        <div class="d-top">
+          <svg class="d-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="设计师头像">
+            <circle cx="40" cy="40" r="38" fill="#2E2A24" />
+            <circle cx="40" cy="30" r="13" fill="#EBD6BE" />
+            <path d="M18 68C22 53 30 48 40 48C50 48 58 53 62 68" fill="#161513" />
+            <rect x="33" y="49" width="14" height="5" rx="2" fill="#D4B082" />
+          </svg>
+          <div>
+            <div class="d-name">林墨白 · 首席全案主理人</div>
+            <div class="d-role">10 年住宅空间与高定木作经验</div>
+          </div>
+        </div>
+        <ul class="d-list">
+          <li><span>✦</span><span>免费上门激光量房，现场诊断采光与收纳痛点</span></li>
+          <li><span>✦</span><span>3 天内交付 3 套动线布局方案 + 同小区实景参考</span></li>
+          <li><span>✦</span><span>直供 ENF 级环保板材与进口五金，比传统装企省 20%</span></li>
+        </ul>
+        <div class="d-quote">
+          “好装修不是堆砌昂贵材料，而是把每一平米预算都花在每天触手可及的舒适度上。”
+        </div>
+      </aside>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <div class="p-head">
+          <h2>1. 选风格档次与面积 · 实时估测预算</h2>
+          <small>含硬装施工 + 主材 + 全屋定制参考</small>
+        </div>
+
+        <div class="styles">
+          <button type="button" class="style-btn active" data-style="现代原木极简（品质全包）" data-unit="1650">
+            <div>
+              <div class="s-name">现代原木极简 <span class="s-tag">人气爆款</span></div>
+              <div class="s-meta">无主灯设计 · ENF 级实木多层定制 · 经典耐看</div>
+            </div>
+            <div class="s-rate">¥1,650 / ㎡</div>
+          </button>
+
+          <button type="button" class="style-btn" data-style="意式轻奢全案（高定木作）" data-unit="2250">
+            <div>
+              <div class="s-name">意式轻奢高定 <span class="s-tag">改善首选</span></div>
+              <div class="s-meta">岩板背景墙 + 极窄玻璃柜门 + 进口百隆五金</div>
+            </div>
+            <div class="s-rate">¥2,250 / ㎡</div>
+          </button>
+
+          <button type="button" class="style-btn" data-style="侘寂法式奢装（私宅定制）" data-unit="2850">
+            <div>
+              <div class="s-name">侘寂 / 法式私宅高定</div>
+              <div class="s-meta">微水泥艺术漆 + 弧形吊顶 + 全屋智能灯光系统</div>
+            </div>
+            <div class="s-rate">¥2,850 / ㎡</div>
+          </button>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <span>您的房屋建筑面积</span>
+            <strong id="areaVal">120 ㎡</strong>
+          </div>
+          <input type="range" id="areaSlider" min="60" max="240" step="5" value="120" />
+        </div>
+
+        <div class="quote-box">
+          <div class="q-item"><small>全案预估预算区间</small><strong id="budgetRange">18.8 – 20.8 万</strong></div>
+          <div class="q-item"><small>预计标准施工周期</small><strong id="buildDays">75 个工作日</strong></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <h2>2. 预约免费量房 &amp; 领详细报价清单</h2>
+          <small>提交后设计师 30 分钟内对接</small>
+        </div>
+
+        <form id="renoForm" class="form" action="" method="post">
+          <div class="field">
+            <label for="ownerName">您的称呼 *</label>
+            <input id="ownerName" name="client_name" type="text" placeholder="例如：周女士 / 刘先生" required />
+          </div>
+          <div class="field">
+            <label for="ownerContact">微信号或手机号 *</label>
+            <input id="ownerContact" name="contact" type="text" placeholder="用于发送同户型实景案例与报价清单" required />
+          </div>
+          <div class="field">
+            <label for="houseStatus">房屋当前状态 *</label>
+            <select id="houseStatus" name="house_status" required>
+              <option value="毛坯新房即将交房" selected>毛坯新房 / 即将交房</option>
+              <option value="精装房微改 + 全屋定制">精装房微改 + 全屋定制</option>
+              <option value="二手房老房整体翻新">二手房 / 老房整体翻新</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="renoSummary">估算方案摘要（自动同步）</label>
+            <input id="renoSummary" name="quote_plan" type="text" class="locked" value="现代原木极简（品质全包）｜120㎡·预估18.8–20.8万" readonly />
+          </div>
+          <div class="field">
+            <label for="ownerNote">小区名称或户型诉求（选填）</label>
+            <textarea id="ownerNote" name="remark" rows="2" placeholder="例如：云境天宸四房，想把次卧改成开放式书房…"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">立即预约免费量房 &amp; 领 3 套方案</button>
+          <p class="note">承诺 0 隐藏套路，量房与初版平面规划全程免费</p>
+        </form>
+        <div id="renoToast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>栖木空间全案设计 · 首席主理人林墨白 VIP 商务名片</span>
+      <span>高端商务互动卡片样板 · 兼容轻页工坊 v5.0 客资表单自动收客</span>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Warm Brass Dust Ambient Particles
+    (function initDust() {
+      const c = document.getElementById('dustCanvas'), ctx = c.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mouse = { x: -999, y: -999 };
+      const pts = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 1440, y: Math.random() * 900,
+        vx: (Math.random() - 0.5) * 0.22, vy: -0.1 - Math.random() * 0.18, r: 1.3 + Math.random() * 2.2
+      }));
+      function resize() { w = window.innerWidth; h = window.innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      resize();
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+          if (d < 130 && d > 1) { p.x -= (dx / d) * 0.22; p.y -= (dy / d) * 0.22; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(166, 123, 72, 0.22)'; ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // 2. Click Sparks
+    const sc = document.getElementById('sparkCanvas'), sctx = sc.getContext('2d');
+    let sparks = [];
+    function resizeSpark() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sc.width = window.innerWidth * dpr; sc.height = window.innerHeight * dpr; sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeSpark); resizeSpark();
+    function burst(x, y) {
+      const cols = ['#A67B48', '#D4B082', '#1C1B19', '#855F33'];
+      for (let i = 0; i < 12; i++) {
+        const a = (Math.PI * 2 * i) / 12 + Math.random() * 0.3, s = 1.6 + Math.random() * 2.2;
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, r: 2.1, c: cols[i % 4] });
+      }
+    }
+    (function draw() {
+      sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      sparks = sparks.filter((p) => p.life > 0.04);
+      for (const p of sparks) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life *= 0.91;
+        sctx.globalAlpha = p.life; sctx.fillStyle = p.c;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sctx.fill();
+      }
+      sctx.globalAlpha = 1; requestAnimationFrame(draw);
+    })();
+
+    // 3. 3D Magnetic Tilt
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', `${px * 100}%`); card.style.setProperty('--my', `${py * 100}%`);
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 4.5}deg) rotateY(${(px - 0.5) * 5.5}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)'; });
+    });
+
+    // 4. Renovation Budget Calculator & Form Sync
+    let styleName = '现代原木极简（品质全包）', unitCost = 1650;
+    let shownLow = 18.8, shownHigh = 20.8;
+    const areaSlider = document.getElementById('areaSlider');
+    const areaVal = document.getElementById('areaVal');
+    const budgetEl = document.getElementById('budgetRange');
+    const daysEl = document.getElementById('buildDays');
+    const summaryInput = document.getElementById('renoSummary');
+
+    function calcReno(x, y) {
+      const area = Number(areaSlider.value);
+      areaVal.textContent = `${area} ㎡`;
+      const mid = (area * unitCost) / 10000;
+      const tLow = +(mid * 0.95).toFixed(1), tHigh = +(mid * 1.05).toFixed(1);
+      const days = Math.round(50 + area * 0.21);
+      const sL = shownLow, sH = shownHigh, t0 = performance.now();
+      function frame(now) {
+        const t = Math.min((now - t0) / 240, 1), e = 1 - Math.pow(1 - t, 3);
+        budgetEl.textContent = `${(sL + (tLow - sL) * e).toFixed(1)} – ${(sH + (tHigh - sH) * e).toFixed(1)} 万`;
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      shownLow = tLow; shownHigh = tHigh; requestAnimationFrame(frame);
+      daysEl.textContent = `${days} 个工作日`;
+      summaryInput.value = `${styleName}｜${area}㎡·预估${tLow.toFixed(1)}–${tHigh.toFixed(1)}万`;
+      if (x && y) burst(x, y);
+    }
+
+    document.querySelectorAll('.style-btn').forEach((b) => b.addEventListener('click', (e) => {
+      document.querySelectorAll('.style-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); styleName = b.dataset.style; unitCost = Number(b.dataset.unit);
+      calcReno(e.clientX, e.clientY);
+    }));
+    areaSlider.addEventListener('input', () => calcReno());
+
+    document.getElementById('renoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('ownerName').value.trim() || '业主';
+      const toast = document.getElementById('renoToast');
+      toast.innerHTML = `✅ <strong>${name}，免费量房预约已提交！</strong><br>方案：${summaryInput.value}<br>（上线轻页工坊 v5.0 后，设计师微信与邮箱将实时收到本条量房线索）`;
+      toast.classList.add('show');
+      const rect = e.target.querySelector('.submit-btn').getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  </script>
+</body>
+</html>

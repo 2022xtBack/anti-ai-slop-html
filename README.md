@@ -36,6 +36,9 @@
 | **10** | **山屿栖 · 阳朔精品民宿直订查房预约页**<br>暖阳漂浮微粒子 + 3D 微倾 + 房型/晚数实时算价 + 管家直订标准 `<form>` | Editorial Ivory<br>暖白陶土山水风 | `23.9 KB` | ![Homestay Booking](previews/10-boutique-homestay-booking.png) | [10-boutique-homestay-booking.html](templates/10-boutique-homestay-booking.html) |
 | **11** | **白昼照相馆 · 独立人像/职场形象照预约页**<br>柔光光斑微粒子 + 3D 微倾 + 套餐加选多维算价 + 档期标准 `<form>` | Swiss Gallery<br>宣纸画廊极简风 | `24.1 KB` | ![Portrait Studio](previews/11-portrait-studio-booking.png) | [11-portrait-studio-booking.html](templates/11-portrait-studio-booking.html) |
 | **12** | **星衡数据 · B2B 企业级产品演示与 ROI 试算页**<br>数据节点连线微粒子 + 3D 微倾 + 团队人效 ROI 滑块试算 + 预约标准 `<form>` | Clean Executive<br>克制商务白金风 | `22.4 KB` | ![B2B SaaS Demo](previews/12-b2b-saas-demo-roi.png) | [12-b2b-saas-demo-roi.html](templates/12-b2b-saas-demo-roi.html) |
+| **13** | **云境天宸 · 房产首席置业顾问 VIP 看房名片**<br>香槟金微粒子 + 3D 微倾 + 户型/首付月供实时算价 + 专车看房 `<form>` | Obsidian Gold<br>黑曜石曜金尊享 | `23.2 KB` | ![Real Estate VIP](previews/13-sales-realestate.png) | [13-sales-realestate-vip-card.html](templates/13-sales-realestate-vip-card.html) |
+| **14** | **星途智行 · 汽车销售顾问 VIP 试驾与底价名片**<br>展厅节点连线微粒子 + 3D 微倾 + 车型/分期月供试算 + 上门试驾 `<form>` | Titanium Dark<br>深海钛银展厅风 | `22.1 KB` | ![Auto Testdrive](previews/14-sales-auto.png) | [14-sales-auto-testdrive-card.html](templates/14-sales-auto-testdrive-card.html) |
+| **15** | **栖木空间 · 首席家装/全屋定制量房估价名片**<br>暖金微尘粒子 + 3D 微倾 + 面积滑块×风格实时估价 + 免费量房 `<form>` | Architectural Brass<br>奢华建筑白金风 | `21.6 KB` | ![Renovation Quote](previews/15-sales-renovation.png) | [15-sales-renovation-quote-card.html](templates/15-sales-renovation-quote-card.html) |
 
 ---
 
