@@ -16,7 +16,7 @@
 - **零外部依赖**：纯内联 CSS + SVG + 原生 JS，双击 `.html` 毫秒渲染，国内网络绝不裂图白屏；
 - **4 套杂志/商业级审美体系**：暖白杂志纸感（Editorial Ivory）、宣纸极简画廊（Swiss Gallery）、克制商务白金（Clean Executive）、现代磨砂深空（Tactile Dark）；
 - **双端零炸版**：桌面 `1440px` 舒展大气 + 微信手机 `375px` 视口严格零横向溢出；
-- **零代码可视化改字换图**：任选下方 `.html` 下载后，直接拖进免登录浏览器工作台 **[轻页工坊 (iqingye.com/editor)](https://iqingye.com/editor?from=github)**，像改 PPT 一样双击无损改字、本地传图自动压缩转 WebP，改完**永久免费导出纯净单文件 HTML**！
+- **零代码可视化改字换图 + 一键转链接**：任选下方 `.html` 下载后，直接拖进免登录 **[轻页 HTML在线编辑器 (iqingye.com/editor)](https://iqingye.com/editor?from=github)**，像改 PPT 一样双击无损改字换图并免费导出纯净单文件 HTML；支持一键免服务器**网站托管**，解决「**HTML 怎么转链接发微信 / HTML 文件怎么发给别人打开看**」的痛点！
 
 ---
 
@@ -42,16 +42,17 @@
 
 ---
 
-## ⚡ 30 秒零代码上手（无需懂 HTML / 无需安装环境）
+## ⚡ 30 秒上手：HTML 怎么改字？HTML 怎么转链接发微信？
 
-1. **下载任意模板**：点击上方表格中的 `.html` 文件下载到本地（双击浏览器即可直接预览运行）；
-2. **像改 PPT 一样无损改字换图**：打开免登录在线可视化工具 **[轻页工坊 · iqingye.com/editor](https://iqingye.com/editor?from=github)**，直接把 `.html` 拖进画布：
-   - 双击任意标题、价格、按钮文案无损修改（100% 保留原有 CSS 动效与 JS 交互）；
+1. **下载任意网页代码模板**：点击上方表格中的 `.html` 文件下载到本地（含**电子名片**、价目表、简历、预约表单等 15 套，双击浏览器即可离线预览）；
+2. **用 HTML在线编辑器像改 PPT 一样改字换图**：打开免登录 **[轻页 HTML在线编辑器 · iqingye.com/editor](https://iqingye.com/editor?from=github)**，把 DeepSeek / 豆包 / 本仓库下载的 `.html` 拖进画布：
+   - 双击任意标题、价格、电话文案无损修改（100% 保留原有 CSS 动效与 JS 交互）；
    - 选中图片一键替换为手机/电脑本地实拍图（自动压缩转 WebP，免找图床）；
-   - 顶部一键切换 `375px` 手机视口预览防错位；
-   - 点击右上角**永久免费导出纯净单文件 HTML**（免注册、免登录）。
-3. **进阶资源**：
-   - 更多 100 套中文行业单页模板：[iqingye.com/templates/index.html](https://iqingye.com/templates/index.html?from=github)
+   - 顶部一键切换 `375px` 手机视口预览防错位，改完可**免费导出纯净单文件 HTML**；
+3. **一键网站托管（HTML 转微信直开链接）**：如需把 HTML 文件直接发给微信客户打开看、或开启零后端预约表单实时微信提醒，点击发布即可完成免服务器**网站托管**生成专属短链与二维码；
+4. **进阶资源**：
+   - 更多 100 套中文行业单页模板（简历/电子名片/门店价目表）：[iqingye.com/templates/index.html](https://iqingye.com/templates/index.html?from=github)
+   - 零后端预约表单与客资收集说明：[iqingye.com/lead-form.html](https://iqingye.com/lead-form.html?from=github)
    - 14 套实测“去 AI 味”网页生成提示词库：[iqingye.com/guide](https://iqingye.com/guide?from=github)
 
 ---
