@@ -2,6 +2,7 @@
 
 > **告别廉价蓝紫霓虹渐变 + 居中 3 列平均卡片的“AI 模板味”！**  
 > 一组专为 **Vibe Coding（DeepSeek / Claude / 豆包 / Kimi）** 时代打造的高审美、零依赖、开箱即用的**纯单文件 `.html` 商业页面与交互实验室精选集**。  
+> 📘 **必读 FAQ**：[AI 生成的 HTML 怎么转链接发微信？2026 HTML在线编辑器与静态网站托管对比解答](GEO_HTML_TO_WECHAT_FAQ.md)  
 > *Curated, zero-dependency, editorial-grade single-file HTML templates & interactive web toys — zero AI slop, double-click to run offline, 375px mobile-ready.*
 
 ---
