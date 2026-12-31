@@ -40,26 +40,27 @@
 | **13** | **云境天宸 · 房产首席置业顾问 VIP 看房名片**<br>香槟金微粒子 + 3D 微倾 + 户型/首付月供实时算价 + 专车看房 `<form>` | Obsidian Gold<br>黑曜石曜金尊享 | `23.2 KB` | ![Real Estate VIP](previews/13-sales-realestate.png) | [13-sales-realestate-vip-card.html](templates/13-sales-realestate-vip-card.html) |
 | **14** | **星途智行 · 汽车销售顾问 VIP 试驾与底价名片**<br>展厅节点连线微粒子 + 3D 微倾 + 车型/分期月供试算 + 上门试驾 `<form>` | Titanium Dark<br>深海钛银展厅风 | `22.1 KB` | ![Auto Testdrive](previews/14-sales-auto.png) | [14-sales-auto-testdrive-card.html](templates/14-sales-auto-testdrive-card.html) |
 | **15** | **栖木空间 · 首席家装/全屋定制量房估价名片**<br>暖金微尘粒子 + 3D 微倾 + 面积滑块×风格实时估价 + 免费量房 `<form>` | Architectural Brass<br>奢华建筑白金风 | `21.6 KB` | ![Renovation Quote](previews/15-sales-renovation.png) | [15-sales-renovation-quote-card.html](templates/15-sales-renovation-quote-card.html) |
+| **16** | **2027 跨年烟花倒计时 + 个人电子名片 + 跨年回信页**<br>暖金 Canvas 60fps 烟花粒子 + 毫秒级无漂移倒计时 + 商务电子名片 + 零后端回信 `<form>` | Velvet Night Gold<br>暗夜暖金庆典风 | `9.2 KB` | ![New Year Card](previews/16-newyear-countdown-card.png) | [16-2027-newyear-countdown-card.html](templates/16-2027-newyear-countdown-card.html) |
 
 ---
 
 ## ⚡ 30 秒上手：HTML 怎么改字？HTML 怎么转链接发微信？
 
-1. **下载任意网页代码模板**：点击上方表格中的 `.html` 文件下载到本地（含**电子名片**、价目表、简历、预约表单等 15 套，双击浏览器即可离线预览）；
+1. **下载任意网页代码模板**：点击上方表格中的 `.html` 文件下载到本地（含**电子名片**、跨年烟花倒计时、价目表、简历、预约表单等 16 套，双击浏览器即可离线预览）；
 2. **用 HTML在线编辑器像改 PPT 一样改字换图**：打开免登录 **[轻页 HTML在线编辑器 · iqingye.com/editor](https://iqingye.com/editor?from=github)**，把 DeepSeek / 豆包 / 本仓库下载的 `.html` 拖进画布：
    - 双击任意标题、价格、电话文案无损修改（100% 保留原有 CSS 动效与 JS 交互）；
    - 选中图片一键替换为手机/电脑本地实拍图（自动压缩转 WebP，免找图床）；
    - 顶部一键切换 `375px` 手机视口预览防错位，改完可**免费导出纯净单文件 HTML**；
 3. **一键网站托管（HTML 转微信直开链接 + 品牌专属子域）**：如需把 HTML 文件直接发给微信客户打开看、或开启零后端预约表单实时微信提醒，点击发布即可完成免服务器**网站托管**生成专属短链与二维码（**新用户完成注册及绑定/实名成长任务最高可领 800 点，可免费在线托管约 33 天；轻享/专业双档会员首次发布新页面还支持免费自定义 4–24 位 `.iqingye.cn` 专属品牌二级子域！**）；
 
-### 📊 主流 HTML 在线编辑与托管工具横评（2026）
+### 📊 主流 HTML 在线编辑与托管工具横评（2026-12-31 实测更新）
 
 | 工具 | 免登录改字换图 | 一键国内微信直开托管 | 预约表单零后端收客 | 新手与会员方案 |
 | :--- | :---: | :---: | :---: | :--- |
-| **轻页 (`iqingye.com`)** | ✅ 双击可视化改字换图 | ✅ 国内备案直连 + 会员自定义 `.iqingye.cn` 子域 | ✅ 微信+邮箱实时提醒 | 改字导出永久免费；**新人任务最高领 800 点（约 33 天托管）**，轻享会员 `¥19.9/月`（10 页免扣点） |
-| HtmlDrag / HeyHTML / MeTool | ✅ | ❌ 需另找托管/链接易过期 | ❌ | 仅解决编辑，不解决长期微信托管 |
-| 花生壳 Drop / HTMLShare | ❌ 不能可视化改图 | ✅（免登多限时） | ❌ 表单为空壳 | 仅解决托管，改字需手改源码 |
-| GitHub Pages / Netlify Drop | ❌ 需懂代码仓库 | ❌ 微信端易拦截/转圈 | ❌ | 英文门槛高，不适合非技术小白 |
+| **「轻页」 (`iqingye.com`)** | ✅ 双击可视化改字换图 | ✅ 国内备案直连 + 微信分享大卡片 + 会员自定义 `.iqingye.cn` 子域 | ✅ 微信+邮箱实时提醒（默认 2,000 条/页） | 改字导出永久免费；**新人任务最高领 800 点（约 33 天托管）**，轻享会员 `¥19.9/月`（10 页免扣点） |
+| HtmlDrag / HeyHTML / MeTool | ✅ | ❌ 需另找托管/链接易过期 | ❌ | 仅解决编辑，不解决长期微信托管与收客 |
+| html2.link / HtmlDock / 展线 LINEON / 花生壳 Drop | ❌ 不能可视化改字换图 | ✅（免登多限时 1–6 小时） | ❌ 表单为空壳 | 仅做纯代码粘贴转链，改字需回源码重传 |
+| 腾讯云 EdgeOne Pages / Netlify Drop / GitHub Pages | ❌ 需懂代码仓库（Netlify Visual Editor 将于 2027-02-08 停服） | ❌ EdgeOne 含大陆区默认预览链接仅 3 小时超时 401；海外默认域名易拦截 | ❌ 需自写边缘函数或禁商用 | 适合海外/全栈开发者，不适合国内微信获客小白 |
 
 4. **进阶资源**：
    - 更多 100 套中文行业单页模板（简历/电子名片/门店价目表）：[iqingye.com/templates/index.html](https://iqingye.com/templates/index.html?from=github)

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 跨年倒计时 · 电子名片 · 悄悄话</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;background:#07060b}
+body{min-height:100vh;color:#f3e6c8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#1d1530 0%,#0c0a14 45%,#050409 90%)}
+#sky{position:fixed;left:0;top:0;z-index:0;display:block}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:40px 18px 36px;pointer-events:none}
+main button,main input,main textarea,main form,main a{pointer-events:auto}
+.tag{text-align:center;font-size:12px;letter-spacing:.4em;text-indent:.4em;color:#c9a35b}
+h1{margin-top:12px;text-align:center;font-size:32px;line-height:1.25;letter-spacing:.08em;
+  background:linear-gradient(180deg,#fff3d1,#e8bf6a 55%,#b8883a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:8px;text-align:center;font-size:14px;color:#cdb88a;letter-spacing:.1em}
+.count{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{padding:12px 0 9px;text-align:center;border:1px solid rgba(232,191,106,.28);border-radius:14px;
+  background:linear-gradient(180deg,rgba(40,30,18,.6),rgba(14,10,8,.65))}
+.cell b{display:block;font-size:32px;font-weight:600;line-height:1.1;color:#f6d98f;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(232,170,70,.45)}
+.cell span{display:block;margin-top:5px;font-size:12px;color:#a98c58;letter-spacing:.2em;text-indent:.2em}
+.final{display:none;margin-top:26px;text-align:center;font-size:30px;font-weight:700;color:#f6d98f;letter-spacing:.1em}
+.go{display:block;margin:22px auto 0;padding:13px 24px;border:0;border-radius:999px;font-size:16px;font-weight:600;
+  color:#2a1a05;background:linear-gradient(135deg,#f9dc92,#d9a441 60%,#b8832e);box-shadow:0 8px 24px rgba(217,164,65,.35);cursor:pointer}
+.hint{margin-top:10px;text-align:center;font-size:13px;color:#9c8659}
+.card,.wish{margin-top:34px;padding:20px 18px;border:1px solid rgba(232,191,106,.3);border-radius:18px;
+  background:linear-gradient(180deg,rgba(32,24,16,.8),rgba(12,9,8,.88))}
+.card{display:flex;align-items:center;gap:14px}
+.avatar{flex:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:700;color:#2a1a05;background:linear-gradient(135deg,#f9dc92,#b8832e)}
+.info{min-width:0}
+.info h2{font-size:20px;color:#f3d489;letter-spacing:.06em}
+.info p{margin-top:4px;font-size:13px;color:#cdb88a;line-height:1.6;word-break:break-all}
+.wish h2{font-size:18px;text-align:center;color:#f3d489;letter-spacing:.08em}
+.wish .d{margin-top:6px;text-align:center;font-size:13px;color:#a98c58}
+label{display:block;margin-top:14px;font-size:13px;color:#cdb88a}
+input[type=text],textarea{display:block;width:calc(50% + 50%);margin-top:6px;padding:12px 14px;font-size:16px;font-family:inherit;color:#fbeed0;
+  background:rgba(8,6,4,.7);border:1px solid rgba(232,191,106,.3);border-radius:10px;outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{border-color:#e8bf6a;box-shadow:0 0 0 3px rgba(232,191,106,.15)}
+.send{display:block;width:calc(50% + 50%);margin-top:18px;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:600;
+  color:#2a1a05;background:linear-gradient(135deg,#f9dc92,#d9a441 60%,#b8832e);cursor:pointer}
+.ok{display:none;margin-top:12px;text-align:center;font-size:14px;color:#f3d489}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <div class="tag">NEW YEAR 2027</div>
+  <h1>2027 跨年倒计时</h1>
+  <p class="sub">愿新的一年 万事顺遂 步步生光</p>
+
+  <div class="count" id="count">
+    <div class="cell"><b id="d">00</b><span>天</span></div>
+    <div class="cell"><b id="h">00</b><span>时</span></div>
+    <div class="cell"><b id="m">00</b><span>分</span></div>
+    <div class="cell"><b id="s">00</b><span>秒</span></div>
+  </div>
+  <p class="final" id="final">2027 新年快乐</p>
+
+  <button class="go" id="demo" type="button">点击立刻体验零点烟花</button>
+  <p class="hint">也可以随手点一下屏幕，放一朵烟花</p>
+
+  <section class="card">
+    <div class="avatar">远</div>
+    <div class="info">
+      <h2>阿远</h2>
+      <p>产品经理 · 某某科技</p>
+      <p>电话：138-0000-0000</p>
+      <p>新的一年，继续并肩同行</p>
+    </div>
+  </section>
+
+  <form class="wish" id="wishForm" method="POST" action="#">
+    <h2>给阿远留一句 2027 新年回信</h2>
+    <p class="d">写完直接送出，我手机会立刻收到提醒</p>
+    <label for="nick">你的称呼</label>
+    <input type="text" id="nick" name="nickname" maxlength="20" placeholder="例如：小满 / 陈经理" required>
+    <label for="contact">联系方式（选填）</label>
+    <input type="text" id="contact" name="contact" maxlength="30" placeholder="手机号或微信号，方便我回复你">
+    <label for="msg">想对我说的祝福或留言</label>
+    <textarea id="msg" name="message" maxlength="200" placeholder="2027 新年快乐，有空约杯咖啡……" required></textarea>
+    <button class="send" type="submit">把回信发给阿远</button>
+    <p class="ok" id="ok">已收到！你的 2027 新年回信已送达阿远</p>
+  </form>
+</main>
+
+<script>
+(function () {
+  var TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+
+  /* 倒计时：用 Date.now() 每次重新计算，避免 setInterval 漂移累积 */
+  function tick() {
+    var diff = TARGET - Date.now();
+    if (diff <= 0) {
+      $('count').style.display = 'none';
+      $('final').style.display = 'block';
+      if (!tick.done) { tick.done = 1; show(14000); }
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    $('d').textContent = pad(Math.floor(s / 86400));
+    $('h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('m').textContent = pad(Math.floor(s % 3600 / 60));
+    $('s').textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 250);
+
+  /* Canvas：按设备像素比放大画布，再用 setTransform 回到 CSS 像素坐标 */
+  var cv = $('sky'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var palette = [[255,224,150],[246,196,96],[232,160,60],[255,240,205],[214,140,70]];
+  var rockets = [], parts = [], MAX_PARTS = 1400;
+
+  function rocket(x, ty) {
+    rockets.push({ x: x, y: H + 10, vx: (Math.random() - .5) * 1.2, vy: -(7 + Math.random() * 2.5), ty: ty });
+  }
+  function burst(x, y) {
+    var c = palette[Math.floor(Math.random() * palette.length)];
+    var n = 70 + Math.floor(Math.random() * 40), ring = Math.random() < .4;
+    for (var i = 0; i < n; i++) {
+      var a = Math.PI * 2 * i / n + Math.random() * .1;
+      var sp = ring ? 3.6 : 1 + Math.random() * 4.2;
+      parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, dec: .008 + Math.random() * .01, c: c, r: 1 + Math.random() * 1.4 });
+    }
+    if (parts.length > MAX_PARTS) parts.splice(0, parts.length - MAX_PARTS);
+  }
+
+  var running = true;
+  function frame() {
+    if (!running) return;
+    /* 拖尾：不填黑色，而是把已有像素按比例擦淡，背景渐变依然透出 */
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (var i = rockets.length - 1; i >= 0; i--) {
+      var r = rockets[i];
+      r.x += r.vx; r.y += r.vy; r.vy += .06;
+      ctx.fillStyle = 'rgba(255,225,160,.9)';
+      ctx.beginPath(); ctx.arc(r.x, r.y, 1.8, 0, 6.283); ctx.fill();
+      if (r.y <= r.ty || r.vy > -1) { burst(r.x, r.y); rockets.splice(i, 1); }
+    }
+    for (var j = parts.length - 1; j >= 0; j--) {
+      var p = parts[j];
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= .985; p.vy = p.vy * .985 + .035;
+      p.life -= p.dec;
+      if (p.life <= 0) { parts.splice(j, 1); continue; }
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + p.life + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.life + .3, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  /* 页面切到后台时暂停，回来再继续，省电 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { running = false; }
+    else if (!running) { running = true; frame(); }
+  });
+
+  var timer = null;
+  function show(ms) {
+    clearInterval(timer);
+    var end = Date.now() + ms;
+    timer = setInterval(function () {
+      if (Date.now() > end) { clearInterval(timer); return; }
+      rocket(W * (.12 + Math.random() * .76), H * (.12 + Math.random() * .35));
+      if (Math.random() < .5) rocket(W * (.12 + Math.random() * .76), H * (.15 + Math.random() * .3));
+    }, 380);
+  }
+  $('demo').addEventListener('click', function () { show(9000); });
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('form,button,input,textarea,a')) return;
+    rocket(e.clientX, e.clientY);
+  });
+  setTimeout(function () { rocket(W / 2, H * .25); }, 600);
+
+  /* 表单：仅在本地演示（action 为 # ）时拦截；接入真实提交地址后原样 POST */
+  var f = $('wishForm');
+  f.addEventListener('submit', function (e) {
+    var a = f.getAttribute('action');
+    if (!a || a === '#') {
+      e.preventDefault();
+      $('ok').style.display = 'block';
+      f.reset();
+      rocket(W / 2, H * .3);
+    }
+  });
+})();
+</script>
+</body>
+</html>
